@@ -274,6 +274,8 @@ async def to_code(config):
     # driver for serial control, so re-enable both drivers.
     include_builtin_idf_component("esp_driver_i2s")
     include_builtin_idf_component("esp_driver_usb_serial_jtag")
+    # ESP-IDF 6 dropped the i2s_port_t type; the channel id is a plain int now.
+    cg.add_build_flag("-Di2s_port_t=int")
     add_idf_component(name="espressif/esp-dsp", ref="1.8.2")
 
     # SpeexDSP is vendored inside this component (speexdsp/), so no IDF
