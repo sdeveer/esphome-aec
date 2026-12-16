@@ -268,7 +268,12 @@ CONFIG_SCHEMA = cv.All(
 
 async def to_code(config):
     # Required by the no-fallback SIMD FFT backend selected in config.h.
-    from esphome.components.esp32 import add_idf_component
+    from esphome.components.esp32 import add_idf_component, include_builtin_idf_component
+    # ESPHome excludes unused built-in IDF components; this component drives
+    # I2S in TDM mode directly (driver/i2s_tdm.h) and uses the USB-Serial-JTAG
+    # driver for serial control, so re-enable both drivers.
+    include_builtin_idf_component("esp_driver_i2s")
+    include_builtin_idf_component("esp_driver_usb_serial_jtag")
     add_idf_component(name="espressif/esp-dsp", ref="1.8.2")
 
     # SpeexDSP is vendored inside this component (speexdsp/), so no IDF
